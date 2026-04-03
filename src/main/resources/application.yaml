@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: advanced-query-microservice
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/advanced_query_db
+    username: <YOUR_DB_USERNAME>
+    password: <YOUR_DB_PASSWORD>
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # For development only; use validate in production
+    show-sql: false      # We will use logging instead
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        generate_statistics: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.springframework.orm.jpa: DEBUG
